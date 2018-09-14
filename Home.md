@@ -1,1 +1,1 @@
-Welcome to the sklep-sms wiki!
+Sklep SMS ułatwia zarabianie realnych pieniędzy na własnych serwerach gier!
