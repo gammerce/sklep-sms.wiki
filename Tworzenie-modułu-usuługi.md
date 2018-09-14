@@ -1,4 +1,6 @@
-> Poradnik został napisany bardzo powierzchownie. Aby w pełni nauczyć się tworzenia modułów usług, musisz zaznajomić się z kodem już stworzonych modułów.**
+***
+**Poradnik został napisany bardzo powierzchownie. Aby w pełni nauczyć się tworzenia modułów usług, musisz zaznajomić się z kodem już stworzonych modułów.**
+***
 
 Moduł usługi to zestaw metod umożliwiających stworzenie nowej usługi, a następnie obsługiwanie jej. Zadaniem modułu usługi jest między innymi:
 
