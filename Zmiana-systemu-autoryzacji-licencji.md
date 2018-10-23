@@ -24,7 +24,7 @@ Hasło: wasz nowo wygenerowany token
 ```
 
 ### Zakup nowej licencji
-Podczas zakupu nowej licencji zamiast loginu i hasła otrzymacie **Identyfikator** oraz **Token**. Identyfikator zawsze można znaleźć w zakładce [Moje obecne usługi](https://sklep.sklep-sms.pl/index.php?pid=user_own_services). Natomiast token jest tajny i widoczny tylko raz podczas zakupu. W związku z tym *NALEŻY* go sobie zapisać. Później nie będzie możliwości odzyskania go, jedynie wygenerować ponownie.
+Podczas zakupu nowej licencji zamiast loginu i hasła otrzymacie **Identyfikator** oraz **Token**. Identyfikator zawsze można znaleźć w zakładce [Moje obecne usługi](https://sklep.sklep-sms.pl/index.php?pid=user_own_services). Natomiast token jest tajny i widoczny tylko raz podczas zakupu. W związku z tym **NALEŻY** go sobie zapisać. Później nie będzie możliwości odzyskania go, jedynie wygenerować ponownie.
 
 Wprowadzenie danych autoryzacyjnych w sklepie odbywa się w ten sam sposób jak przy regeneracji tokenu. 
 
