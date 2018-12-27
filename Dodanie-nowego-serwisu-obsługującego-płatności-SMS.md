@@ -11,78 +11,61 @@
     * tariff - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
     * service - którego serwisu tyczą się powyższe dwie wartości ( podajemy tu id serwisu, które podaliśmy we wcześniejszym zapytaniu )
 
-3. Tworzymy nowy plik \*.php, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku jest dowolna.
+3. Tworzymy nowy plik \*.php, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
       
     Poniżej przedstawiony jest kod ( wraz z komentarzami ) przykładowego pliku obsługującego API płatności
 
     ```php
     <?php
+    namespace App\Verification;
 
-    // Rejestrujemy nasze API, aby sklep wiedział, że może z niego skorzystać
-    // Pierwszy argument metody to id serwisu obsługującego płatność
-    // ( to, które podaliśmy w tabeli `transaction_services` kolumna `id` )
-    // Drugi argument metody to nazwa klasy
-    $heart->register_payment_module("exmple", "API_EXAMPLE");
+    use App\Verification\Abstracts\PaymentModule;
+    use App\Verification\Abstracts\SupportSms;
+    use App\Verification\Exceptions\BadCodeException;
+    use App\Verification\Exceptions\InsufficientDataException;
+    use App\Verification\Exceptions\NoConnectionException;
+    use App\Verification\Exceptions\UnknownErrorException;
+    use App\Verification\Exceptions\WrongCredentialsException;
+    use App\Verification\Results\SmsSuccessResult;
 
-    class API_EXAMPLE {
-
+    class ApiExample extends PaymentModule implements SupportSms
+    {
         // Stała, której należy przypisać tę samą wartość,
-        // którą podaliśmy jako pierwszy argument metody register_payment_api
-        const SERVICE_ID = "example";
-
-        protected $sms_code;
-
-        function __construct() {
-            parent::__construct();
-
-            // Tablica data zawiera dane serwisu płatności
-            // ( te które podaliśmy w tabeli `transaction_services` w kolumnach `data` oraz `data_hidden` )
-            // Przypisujemy do zmiennej sms_code wartosc z tablicy data
-            $this->sms_code = $this->data['sms_text'];
-        }
+        // którą podaliśmy jako wartość kolumny id w tabeli ss_transaction_services
+        protected $id = "example";
 
         //
-        // Funkcja, której zadaniem jest zweryfikowanie poprawości kodu SMS ( $return_code ),
+        // Funkcja, której zadaniem jest zweryfikowanie poprawości kodu SMS ( $returnCode ),
         // wysłanego na konkretny numer ( $number )
         //
-        // $return_code - kod do weryfikacji
+        // $returnCode - kod do weryfikacji
         // $number - numer na który został wysłany SMS
         // -----------------------------
-        // Funkcja powinna zwracać jedną z poniższych wartości:
-        //  IPayment_Sms::OK
-        //  IPayment_Sms::BAD_CODE
-        //  IPayment_Sms::BAD_NUMBER
-        //  IPayment_Sms::BAD_API
-        //  IPayment_Sms::BAD_EMAIL
-        //  IPayment_Sms::BAD_DATA
-        //  IPayment_Sms::SERVER_ERROR
-        //  IPayment_Sms::MISCONFIGURATION
-        //  IPayment_Sms::ERROR
-        //  IPayment_Sms::NO_CONNECTION
-        //  IPayment_Sms::UNKNOWN
+        // Funkcja powinna zwracać obiekt klasy App\Verification\Results\SmsSuccessResult
+        // Może także rzucać wyjątki, które dziedziczą po klasie App\Verification\Exceptions\SmsPaymentException
         //
-        public function verify_sms($return_code, $number) {
+        public function verifySms($returnCode, $number) {
             // Sam proces weryfikacji kodu zwrotnego jest inny dla każdego serwisu.
             // Jego dokładna dokumentacja powinna znajdować się na stronie serwisu.
             $status = file_get_contents("http://adres_weryfikatora_api.pl/skrypt.php?kod=".urlencode($sms_code)."&sms=".urlencode($sms_number)."&email=".urlencode($this->data['email']));
 
             if( $status == "0" ) {
-                return IPayment_Sms::BAD_CODE;
+                throw new BadCodeException();
             }
 
             if( $status == "1" ) {
-                return IPayment_Sms::OK;
+                return new SmsSuccessResult();
             }
 
             if( $status == "2" ) {
-                return IPayment_Sms::BAD_EMAIL;
+                throw new WrongCredentialsException();
             }
 
             if( $status == "3" ) {
-                return IPayment_Sms::BAD_DATA;
+                throw new InsufficientDataException();
             }
 
-            return IPayment_Sms::ERROR;
+            throw new UnknownErrorException();
         }
 
         //
@@ -91,20 +74,11 @@
         //
         public function getSmsCode()
         {
-            return $this->sms_code;
+            return $this->data['sms_text'];
         }
-
     }
 
     ?>
     ```
 
-4. Metoda `verify_sms` powinna zwrócić tablicę, której index `status` ma przyjąć jedną z poniższych wartości:
-    * OK - gdy wszystko przebiegło bezproblemowo, kod sms został zweryfikowany prawidłowo.
-    * BAD\_CODE - błędny kod zwrotny.
-    * SERVER\_ERROR - błąd serwisu obsługującego płatności.
-    * BAD\_API - gdy podane API/ID konta przez użytkownika jest błędne.
-    * NO\_CONNECTION - brak połączenia z serwisem obsługującym płatności.
-    * ERROR - nieznany błąd.
-
-5. Plik php wrzucamy do folderu `includes/verification`
+5. Plik php wrzucamy do folderu `includes/Verification`
