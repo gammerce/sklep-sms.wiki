@@ -77,8 +77,6 @@
             return $this->data['sms_text'];
         }
     }
-
-    ?>
     ```
 
 5. Plik `ApiExample.php` wrzucamy do folderu `includes/Verification`
