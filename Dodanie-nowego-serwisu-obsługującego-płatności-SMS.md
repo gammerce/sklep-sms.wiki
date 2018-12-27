@@ -1,17 +1,17 @@
 1. Wstawiamy do bazy do tabeli `ss_transaction_services` nowy wiersz. Opis kolumn:
-    * id - id serwisu obsługującego płatności
-    * name - nazwa serwisu obsługującego płatności
-    * data - dodatkowe dane, które użytownik może edytować w panelu admina ( np. API )
-    * data\_hidden - dodatkowe dane, których użytownik nie może edytować w panelu admina
-    * sms - czy usługa obsługuje płatności SMS
-    * transfer - czy usługa obsługuje płatności przelewem
+    * `id` - id serwisu obsługującego płatności
+    * `name` - nazwa serwisu obsługującego płatności
+    * `data` - dodatkowe dane, które użytownik może edytować w panelu admina ( np. API )
+    * `data_hidden` - dodatkowe dane, których użytownik nie może edytować w panelu admina
+    * `sms` - czy usługa obsługuje płatności SMS
+    * `transfer` - czy usługa obsługuje płatności przelewem
 
-2. Wstawiamy do tabeli **ss\_sms\_numbers** nowe wiersze. Opis kolumn:
-    * number - numer na który klienci sklepu będą mogli wysyłać SMSy
-    * tariff - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
-    * service - którego serwisu tyczą się powyższe dwie wartości ( podajemy tu id serwisu, które podaliśmy we wcześniejszym zapytaniu )
+2. Wstawiamy do tabeli `ss_sms_numbers` nowe wiersze. Opis kolumn:
+    * `number` - numer na który klienci sklepu będą mogli wysyłać SMSy
+    * `tariff` - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
+    * `service` - którego serwisu tyczą się powyższe dwie wartości ( podajemy tu id serwisu, które podaliśmy we wcześniejszym zapytaniu )
 
-3. Tworzymy nowy plik \*.php, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
+3. Tworzymy nowy plik `*.php`, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
       
     Poniżej przedstawiony jest kod ( wraz z komentarzami ) przykładowego pliku obsługującego API płatności
 
@@ -81,4 +81,4 @@
     ?>
     ```
 
-5. Plik php wrzucamy do folderu `includes/Verification`
+5. Plik `ApiExample.php` wrzucamy do folderu `includes/Verification`
