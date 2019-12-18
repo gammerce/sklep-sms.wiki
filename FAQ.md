@@ -1,7 +1,4 @@
-## Dlaczego sklep nie ma udostępnionego kodu źródłowego?
-Kod silnika nie jest udostępniany publicznie, ponieważ w innym wypadku licencja nie miałaby racji bytu. Każdy mógłby bezproblemowo ją obejść.
-
-## Gdzie mogę zobaczyć jak wygląda ten sklepik "na żywo"?
+## Gdzie mogę zobaczyć jak wygląda sklep "na żywo"?
 Skrypt internetowy dostępny jest pod adresem: [demo.sklep-sms.pl](https://demo.sklep-sms.pl/). Dane admina - Login: `admin`, Hasło: `abc123`
 
 ## VIPy wykupione w sklepiku nie działają na serwerze. Co zrobić?
