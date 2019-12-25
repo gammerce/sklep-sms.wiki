@@ -34,4 +34,8 @@ Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy s
 2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/default` i znaleźć odpowiednio pliki `regulations_desc.html` oraz `contact.html`.
 
 ## 6. Konfiguracja modułów płatności
-TODO
+W celu skonfigurowania modułu płatności należy przejść do zakładki **Metody płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Edytuj** przy danej płatności.
+1. [CashBill](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-CashBill)
+2. [Transferuj](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-Transferuj)
+3. [MicroSMS](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-MicroSMS)
+4. [SimPay](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-SimPay)
