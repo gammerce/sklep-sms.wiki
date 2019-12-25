@@ -13,7 +13,17 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 5. Przechodzimy na stronę sklepu.
 
 ## 3. Instalacja / Wgrywanie - Serwer
-TODO
+1. Wypakowujemy archiwum **zip** i wgrywamy wszystkie pliki na FTP naszego serwera.
+2. Następnie postępujemy według poniższych instrukcji, zależnie od tego na jaki serwer wgrywamy sklep
+    1. [AMX Mod X](https://github.com/gammerce/plugin-amxmodx/wiki/Konfiguracja-pluginu)
+    2. [SOURCEMOD](https://github.com/gammerce/plugin-sourcemod/wiki/Konfiguracja-pluginu)
+3. Jeżeli korzystasz z DirectAdmin lub CPanel pamiętaj, że musisz dodać IP serwera, aby można się z niego było łączyć z bazą danych.
+        
+        W celu dodania dostępu do bazy danych z zewnętrznych hostów należy zalogować sie do Directadmin, a następnie:
+        
+        Zarządzanie MySQL --> Klikamy na nazwę bazy
+        W tabelce "Dostęp z hostów" wpisujemy IP serwera z ktorego się łaczymy. Możemy też wpisać "%", aby zezwolić na łączenie się ze wszystkich adresów IP.
+        Klikamy "Dodaj Host".
 
 ## 4. Konfiguracja
 1. Włączamy stronę z naszym nowozainstalowanym sklepem, logujemy się wpisując dane podane podczas instalacji. Po prawej stronie klikamy **Panel Admina**. Po załadowaniu się strony logujemy się ponownie. Po zalogowaniu klikamy po lewej stronie zakładkę **Ustawienia Sklepu**.
