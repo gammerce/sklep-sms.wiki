@@ -3,7 +3,7 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 ## 1. Pobieranie
 
 1. Wchodzimy na stronę [repozytorium częsci webowej](https://github.com/gammerce/sklep-sms/releases) i pobieramy plik <strong>build.zip</strong>
-2. W zależności od silnika serwera, który konfigurujemy, wchodzimy do repozytorium [amxmodx](https://github.com/gammerce/plugin-amxmodx/releases) lub [sourcemod](https://github.com/gammerce/plugin-sourcemod/releases). Pobieramy plik dla odpowiedniej wersji silnika np. **sourcemod-1.9.0.zip**
+2. W zależności od silnika serwera, który konfigurujemy, wchodzimy do repozytorium [AMX Mod X](https://github.com/gammerce/plugin-amxmodx/releases) lub [SOURCEMOD](https://github.com/gammerce/plugin-sourcemod/releases). Pobieramy plik dla odpowiedniej platformy np. **sourcemod-1.9.0.zip**
 
 ## 2. Instalacja / Wgrywanie - Web
 1. Wypakowujemy archiwum **build.zip** i wgrywamy wszystkie pliki na FTP naszego strony WWW.
