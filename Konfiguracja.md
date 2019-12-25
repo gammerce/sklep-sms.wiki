@@ -13,6 +13,7 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 5. Przechodzimy na stronę sklepu.
 
 ## 3. Instalacja / Wgrywanie - Serwer
+TODO
 
 ## 4. Konfiguracja
 1. Włączamy stronę z naszym nowozainstalowanym sklepem, logujemy się wpisując dane podane podczas instalacji. Po prawej stronie klikamy **Panel Admina**. Po załadowaniu się strony logujemy się ponownie. Po zalogowaniu klikamy po lewej stronie zakładkę **Ustawienia Sklepu**.
@@ -33,3 +34,4 @@ Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy s
 2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/default` i znaleźć odpowiednio pliki `regulations_desc.html` oraz `contact.html`.
 
 ## 6. Konfiguracja modułów płatności
+TODO
