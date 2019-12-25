@@ -1,4 +1,3 @@
-# Konfiguracja
 Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację sklepu.
 
 ## 1. Pobieranie
