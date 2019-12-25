@@ -7,7 +7,7 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 
 ## 2. Instalacja / Wgrywanie - Web
 1. Wypakowujemy archiwum **build.zip** i wgrywamy wszystkie pliki na FTP naszego strony WWW.
-2. Ustawiamy odpowiednim folderom uprawnienia do zapisu / edycji. *( chmod 777 lub 755 )*.
+2. Ustawiamy odpowiednim folderom uprawnienia do zapisu / edycji. *( chmod `777` lub `755` )*.
 3. Odpalamy przeglądarkę i przechodzimy pod adres sklepu.
 4. Naszym oczom ukaże się instalator. Wypełniamy wszystkie pola i klikamy przycisk **Instaluj**.
 5. Przechodzimy na stronę sklepu.
@@ -24,5 +24,12 @@ Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy s
 6. W zakładce **Cennik** podajemy ceny poszczególnych usług, ich ilość oraz na których serwerach dana cena ma obowiązywać.
 
 ## 5. Reszta
+1. Do prawidłowego funkcjonowania sklep wymaga dodania zadania do cronjob'a. Będziemy do tego potrzebować kod wygenerowany podczas instalacji. Wchodzimy do bazy danych, następnie do tabeli **ss_settings**. Szukamy wiersza z wartością kolumny key `random_key`. Kopiujemy zawartość kolumny `value`. Do cronjoba dodajemy następujące polecenie
+    ```bash
+    /usr/bin/wget -O /dev/null http://adres_sklepu.pl/cron?key=zwartosc_kolumny_value
+    ```
+    Zadanie najlepiej ustawić na wykonywanie się co **10 minut**.
+
+2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/default` i znaleźć odpowiednio pliki `regulations_desc.html` oraz `contact.html`.
 
 ## 6. Konfiguracja modułów płatności
