@@ -7,8 +7,8 @@
 Adres URL sklepu -> URL naszego sklepu
 Platforma sklepowa -> Inna platforma / rozwiązanie dedykowane
 Rodzaj interfejsu komunikacji -> Prosty Formularz HTML
-Adres powrotu przeglądarki -> URL naszego sklepu i do tego dopisujemy /index.php?pid=transfer_finalized
-Adres serwerowego potwierdzenia transakcji -> URL naszego sklepu i do tego dopisujemy /transfer_finalize.php?service=cashbill
+Adres powrotu przeglądarki -> URL naszego sklepu i do tego dopisujemy /page/transfer_finalized
+Adres serwerowego potwierdzenia transakcji -> URL naszego sklepu i do tego dopisujemy /transfer/cashbill
 ```
 Resztę pól uzupełniamy według własnego uznania. Następnie klikamy uruchom usługę. 
 
