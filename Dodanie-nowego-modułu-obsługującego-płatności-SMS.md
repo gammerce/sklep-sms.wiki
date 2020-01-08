@@ -14,6 +14,7 @@
     use App\Verification\Exceptions\UnknownErrorException;
     use App\Verification\Exceptions\WrongCredentialsException;
     use App\Verification\Results\SmsSuccessResult;
+    use App\Verification\DataField;
 
     class MyExample extends PaymentModule implements SupportSms
     {
@@ -65,12 +66,24 @@
         }
 
         //
-        // Funkcja, ktora ma zwracac tresc, ktora uzytkownik ma wpisac
+        // Metoda, ktora ma zwracac tresc, ktora uzytkownik ma wpisac
         // podczas wysylania smsa
         //
         public function getSmsCode()
         {
             return $this->getData('sms_text');
+        }
+
+        //
+        // Metoda, ktora ma zwracać listę pól konfiguracyjnych,
+        // które użytkownik może wypełnić podczas dodawania nowej platformy płatności
+        //
+        public static function getDataFields()
+        {
+            return [
+                new DataField("account_id"),
+                new DataField("sms_text"),
+            ];
         }
     }
     ```
