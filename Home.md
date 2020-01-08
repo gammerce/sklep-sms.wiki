@@ -1,6 +1,7 @@
 Sklep SMS ułatwia zarabianie realnych pieniędzy na własnych serwerach gier!
 
 ## Nowości
+* [Platformy płatności](https://github.com/gammerce/sklep-sms/wiki/Platformy-p%C5%82atno%C5%9Bci) - *2020/01/08*
 * [Zakup usługi przy użyciu portfela z poziomu serwera](https://github.com/gammerce/sklep-sms/wiki/Zakup-us%C5%82ugi-przy-u%C5%BCyciu-portfela-z-poziomu-serwera) -  *2019/12/16*
 
 ## Poradniki
