@@ -1,4 +1,4 @@
-1. Tworzymy nowy plik `*.php`, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
+1. Utwórz nowy plik `*.php`, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
       
     Poniżej przedstawiony jest kod ( wraz z komentarzami ) przykładowego pliku obsługującego API płatności
 
@@ -88,9 +88,17 @@
     }
     ```
 
-2. Plik `MyExample.php` wrzucamy do folderu `includes/Verification/PaymentModules`
+2. Plik `MyExample.php` umieść w folderze `includes/Verification/PaymentModules`
 
-3. Wstawiamy do tabeli `ss_sms_numbers` nowe wiersze. Opis kolumn:
+3. Zarejestruj moduł płatności w metodzie `registerPaymentModules` w pliku `includes/System/Heart.php`
+```php
+$heart->registerPaymentModule(
+    App\Verification\PaymentModules\MyExample::MODULE_ID,
+    App\Verification\PaymentModules\MyExample::class
+);
+```
+
+3. Dodaj do tabeli `ss_sms_numbers` nowe wiersze. Opis kolumn:
     * `number` - numer na który klienci sklepu będą mogli wysyłać SMSy
     * `tariff` - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
     * `service` - którego modułu płatności tyczą się powyższe dwie wartości ( podajemy tu id naszego modułu płatności  )
