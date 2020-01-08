@@ -1,17 +1,4 @@
-1. Wstawiamy do bazy do tabeli `ss_transaction_services` nowy wiersz. Opis kolumn:
-    * `id` - id serwisu obsługującego płatności
-    * `name` - nazwa serwisu obsługującego płatności
-    * `data` - dodatkowe dane, które użytownik może edytować w panelu admina ( np. API )
-    * `data_hidden` - dodatkowe dane, których użytownik nie może edytować w panelu admina
-    * `sms` - czy usługa obsługuje płatności SMS
-    * `transfer` - czy usługa obsługuje płatności przelewem
-
-2. Wstawiamy do tabeli `ss_sms_numbers` nowe wiersze. Opis kolumn:
-    * `number` - numer na który klienci sklepu będą mogli wysyłać SMSy
-    * `tariff` - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
-    * `service` - którego serwisu tyczą się powyższe dwie wartości ( podajemy tu id serwisu, które podaliśmy we wcześniejszym zapytaniu )
-
-3. Tworzymy nowy plik `*.php`, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
+1. Tworzymy nowy plik `*.php`, który będzie zawierał klasę, której zadaniem będzie obsługa API serwisu płatności. Nazwa pliku musi być taka sama jak nazwa klasy.
       
     Poniżej przedstawiony jest kod ( wraz z komentarzami ) przykładowego pliku obsługującego API płatności
 
@@ -28,11 +15,10 @@
     use App\Verification\Exceptions\WrongCredentialsException;
     use App\Verification\Results\SmsSuccessResult;
 
-    class ApiExample extends PaymentModule implements SupportSms
+    class MyExample extends PaymentModule implements SupportSms
     {
-        // Stała, której należy przypisać tę samą wartość,
-        // którą podaliśmy jako wartość kolumny id w tabeli ss_transaction_services
-        protected $id = "example";
+        // Identyfikator naszego modułu płatności
+        const MODULE_ID = "example";
 
         //
         // Funkcja, której zadaniem jest zweryfikowanie poprawości kodu SMS ( $returnCode ),
@@ -47,21 +33,31 @@
         public function verifySms($returnCode, $number) {
             // Sam proces weryfikacji kodu zwrotnego jest inny dla każdego serwisu.
             // Jego dokładna dokumentacja powinna znajdować się na stronie serwisu.
-            $status = file_get_contents("http://adres_weryfikatora_api.pl/skrypt.php?kod=".urlencode($sms_code)."&sms=".urlencode($sms_number)."&email=".urlencode($this->data['email']));
+            $response = $this->requester->get('https://example.com/validate_sms', [
+                'account_id' => $this->getData('account_id'),
+                'code' => $returnCode,
+                'number' => $number,
+            ]);
 
-            if( $status == "0" ) {
+            if ($response === false) {
+                throw new NoConnectionException();
+            }
+
+            $status = $response->getBody();
+            
+            if( $status === "0" ) {
                 throw new BadCodeException();
             }
 
-            if( $status == "1" ) {
+            if( $status === "1" ) {
                 return new SmsSuccessResult();
             }
 
-            if( $status == "2" ) {
+            if( $status === "2" ) {
                 throw new WrongCredentialsException();
             }
 
-            if( $status == "3" ) {
+            if( $status === "3" ) {
                 throw new InsufficientDataException();
             }
 
@@ -74,9 +70,14 @@
         //
         public function getSmsCode()
         {
-            return $this->data['sms_text'];
+            return $this->getData('sms_text');
         }
     }
     ```
 
-5. Plik `ApiExample.php` wrzucamy do folderu `includes/Verification`
+2. Plik `MyExample.php` wrzucamy do folderu `includes/Verification/PaymentModules`
+
+3. Wstawiamy do tabeli `ss_sms_numbers` nowe wiersze. Opis kolumn:
+    * `number` - numer na który klienci sklepu będą mogli wysyłać SMSy
+    * `tariff` - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
+    * `service` - którego modułu płatności tyczą się powyższe dwie wartości ( podajemy tu id naszego modułu płatności  )
