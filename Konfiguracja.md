@@ -48,6 +48,6 @@ Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy s
 ## 6. Konfiguracja modułów płatności
 W celu skonfigurowania modułu płatności należy przejść do zakładki **Metody płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Edytuj** przy danej płatności.
 1. [CashBill](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-CashBill)
-2. [Transferuj](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-Transferuj)
+2. [TPay](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-TPay)
 3. [MicroSMS](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-MicroSMS)
 4. [SimPay](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-SimPay)
