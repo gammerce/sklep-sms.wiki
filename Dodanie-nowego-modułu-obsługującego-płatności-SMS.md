@@ -22,6 +22,29 @@
         const MODULE_ID = "example";
 
         //
+        // Metoda zwracająca listę pól konfiguracyjnych,
+        // które użytkownik może wypełnić podczas dodawania nowej platformy płatności.
+        //
+        public static function getDataFields()
+        {
+            return [
+                new DataField("account_id"),
+                new DataField("sms_text"),
+            ];
+        }
+
+        //
+        // Metoda zwracająca listę dostępnych numerów SMS
+        //
+        public static function getSmsNumbers()
+        {
+            return [
+                new SmsNumber("7136"),
+                new SmsNumber("7255"),
+            ];
+        }
+
+        //
         // Funkcja, której zadaniem jest zweryfikowanie poprawości kodu SMS ( $returnCode ),
         // wysłanego na konkretny numer ( $number )
         //
@@ -73,32 +96,15 @@
         {
             return $this->getData('sms_text');
         }
-
-        //
-        // Metoda, ktora ma zwracać listę pól konfiguracyjnych,
-        // które użytkownik może wypełnić podczas dodawania nowej platformy płatności
-        //
-        public static function getDataFields()
-        {
-            return [
-                new DataField("account_id"),
-                new DataField("sms_text"),
-            ];
-        }
     }
     ```
 
 2. Plik `MyExample.php` umieść w folderze `includes/Verification/PaymentModules`
 
-3. Zarejestruj moduł płatności w metodzie `registerPaymentModules` w pliku `includes/System/Heart.php`
+3. Zarejestruj moduł płatności w metodzie `registerPaymentModules` w pliku `includes/Providers/HeartServiceProvider.php`
 ```php
 $heart->registerPaymentModule(
     App\Verification\PaymentModules\MyExample::MODULE_ID,
     App\Verification\PaymentModules\MyExample::class
 );
 ```
-
-3. Dodaj do tabeli `ss_sms_numbers` nowe wiersze. Opis kolumn:
-    * `number` - numer na który klienci sklepu będą mogli wysyłać SMSy
-    * `tariff` - taryfa, którą wart będzie kod zwrotny uzyskany poprzez wysłanie sms na powyższy numer
-    * `service` - którego modułu płatności tyczą się powyższe dwie wartości ( podajemy tu id naszego modułu płatności  )
