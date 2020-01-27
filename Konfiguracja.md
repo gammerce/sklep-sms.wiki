@@ -37,9 +37,9 @@ Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy s
 6. W zakładce **Cennik** podajemy ceny poszczególnych usług, ich ilość oraz na których serwerach dana cena ma obowiązywać.
 
 ## 5. Reszta
-1. Do prawidłowego funkcjonowania sklep wymaga dodania zadania do cronjob'a. Będziemy do tego potrzebować kod wygenerowany podczas instalacji. Wchodzimy do bazy danych, następnie do tabeli **ss_settings**. Szukamy wiersza z wartością kolumny `key` random_key. Kopiujemy zawartość kolumny `value`. Do cronjoba dodajemy następujące polecenie
+1. Do prawidłowego funkcjonowania sklep wymaga dodania poniższego zadania/polecenia do cronjob'a
     ```bash
-    /usr/bin/wget -O /dev/null http://adres_sklepu.pl/cron?key=zwartosc_kolumny_value
+    /usr/bin/wget -O /dev/null http://adres_sklepu.pl/api/cron
     ```
     Zadanie najlepiej ustawić na wykonywanie się co **10 minut**.
 
