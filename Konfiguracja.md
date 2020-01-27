@@ -32,9 +32,7 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
     2. Domyślna platforma płatności SMS
 3. Przy tworzeniu nowej platformy płatności przydatne może okazać zapoznanie z: [Jak znaleźć API w konkretnych serwisach](https://github.com/gammerce/sklep-sms/wiki/FAQ#jak-znale%C5%BA%C4%87-api-w-konkretnych-serwisach) pkt. 7
 4. W zakładce *Serwery* dodajemy te serwery na których zostanie uruchiomiony sklep.
-5. W zakładce **Taryfy**, pole **prowizja** oznacza koszt przy płatności za pomocą przelewu.  
-Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy są obsługiwane przez konkretne serwisy płatności?](https://github.com/gammerce/sklep-sms/wiki/FAQ#kt%C3%B3ra-taryfa-odpowiada-jakiej-kwocie-sms-a-tak%C5%BCe-jakie-taryfy-s%C4%85-obs%C5%82ugiwane-przez-konkretne-serwisy-p%C5%82atno%C5%9Bci)
-6. W zakładce **Cennik** podajemy ceny poszczególnych usług, ich ilość oraz na których serwerach dana cena ma obowiązywać.
+5. W zakładce **Cennik** podajemy ceny poszczególnych usług, ich ilość oraz na których serwerach dana cena ma obowiązywać.
 
 ## 5. Reszta
 1. Do prawidłowego funkcjonowania sklep wymaga dodania poniższego zadania/polecenia do cronjob'a
@@ -45,8 +43,8 @@ Lista taryf: [Która taryfa odpowiada jakiej kwocie SMS? A także jakie taryfy s
 
 2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/default` i znaleźć odpowiednio pliki `regulations_desc.html` oraz `contact.html`.
 
-## 6. Konfiguracja modułów płatności
-W celu skonfigurowania modułu płatności należy przejść do zakładki **Metody płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Edytuj** przy danej płatności.
+## 6. Konfiguracja platform płatności
+W celu skonfigurowania modułu płatności należy przejść do zakładki **Platformy płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Dodaj**. Instrukcje konfiguracji konkretnych API płatności znajdziesz poniżej.
 1. [CashBill](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-CashBill)
 2. [TPay](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-TPay)
 3. [MicroSMS](https://github.com/gammerce/sklep-sms/wiki/Konfiguracja-p%C5%82atno%C5%9Bci-MicroSMS)
