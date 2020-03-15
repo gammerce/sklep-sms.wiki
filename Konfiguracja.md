@@ -24,7 +24,7 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
     1. Adres sklepu
     2. Domyślna platforma płatności SMS
 3. Przy tworzeniu nowej platformy płatności przydatne może okazać zapoznanie z: [Jak znaleźć API w konkretnych serwisach](https://github.com/gammerce/sklep-sms/wiki/FAQ#jak-znale%C5%BA%C4%87-api-w-konkretnych-serwisach) pkt. 7
-4. W zakładce **Serwery** dodajemy te serwery na których zostanie uruchiomiony sklep.
+4. W zakładce **Serwery** dodajemy te serwery na których zostanie uruchiomiony sklep. Dla każdego z nich generujemy token, który następnie podajemy w pliku konfiguracyjnym na serwerze.
 5. W zakładce **Cennik** podajemy ceny poszczególnych usług, ich ilość oraz na których serwerach dana cena ma obowiązywać.
 
 ## 5. Reszta
