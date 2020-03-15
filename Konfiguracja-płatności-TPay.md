@@ -1,2 +1,2 @@
-* `ID KONTA` - nasz login w panelu Transferuj.pl, znajdziemy go również na stronie Informacje obok naszego imienia i nazwiska.
+* `ID KONTA` - nasz login w panelu TPay.pl, znajdziemy go również na stronie Informacje obok naszego imienia i nazwiska.
 * `KEY` - klucz bezpieczeństwa, znajduje się w Ustawienia -> Powiadomienia
