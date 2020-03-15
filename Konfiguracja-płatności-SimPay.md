@@ -13,8 +13,8 @@
 ## Stworzenie usługi direct billing
 W panelu SimPay należy podać następujące wartości
 
-| Pole        | Wartość           | Przykładowa wartość  |
-| ------------- |-------------| -----|
+| Pole | Wartość | Przykładowa wartość |
+|-|-|-|
 | URL Przekierowania Po Poprawnej Transakcji | https://{twoj-adres-sklepu.pl}/page/payment_success | `https://sklep.sklep-sms.pl/page/payment_success` |
 | URL Przekierowania Po Błędnej Transakcji | https://{twoj-adres-sklepu.pl}/page/payment_error |   `https://sklep.sklep-sms.pl/page/payment_error` |
 | Adres API | https://{twoj-adres-sklepu.pl}/api/ipn/direct-billing/{id_platformy_płatnosci} |   `https://sklep.sklep-sms.pl/api/ipn/direct-billing/1` |
