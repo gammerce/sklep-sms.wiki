@@ -34,7 +34,7 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
     ```
     Zadanie najlepiej ustawić na wykonywanie się co **10 minut**.
 
-2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/default` i znaleźć odpowiednio pliki `regulations_desc.html` oraz `contact.html`.
+2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/fusion/shop/pages` i znaleźć odpowiednio pliki `regulations.html` oraz `contact.html`.
 
 ## 6. Konfiguracja platform płatności
 W celu skonfigurowania modułu płatności należy przejść do zakładki **Platformy płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Dodaj**. Instrukcje konfiguracji konkretnych API płatności znajdziesz poniżej.
