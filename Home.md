@@ -9,4 +9,3 @@ Sklep SMS ułatwia zarabianie realnych pieniędzy na własnych serwerach gier!
 * [FAQ](https://github.com/gammerce/sklep-sms/wiki/FAQ)
 * [Tworzenie nowego motywu](https://github.com/gammerce/sklep-sms/wiki/Tworzenie-nowego-motywu)
 * [Dodanie nowego serwisu obsługującego płatności SMS](https://github.com/gammerce/sklep-sms/wiki/Dodanie-nowego-serwisu-obs%C5%82uguj%C4%85cego-p%C5%82atno%C5%9Bci-SMS)
-* [Tworzenie modułu usuługi](https://github.com/gammerce/sklep-sms/wiki/Tworzenie-modu%C5%82u-usu%C5%82ugi)
