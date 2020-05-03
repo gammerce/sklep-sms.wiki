@@ -103,8 +103,5 @@
 
 3. Zarejestruj moduł płatności w metodzie `registerPaymentModules` w pliku `includes/Providers/HeartServiceProvider.php`
 ```php
-$heart->registerPaymentModule(
-    App\Verification\PaymentModules\MyExample::MODULE_ID,
-    App\Verification\PaymentModules\MyExample::class
-);
+$paymentModuleManager->register(\App\Verification\PaymentModules\MyExample::class);
 ```
