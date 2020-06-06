@@ -57,10 +57,10 @@
         public function verifySms($returnCode, $number) {
             // Sam proces weryfikacji kodu zwrotnego jest inny dla każdego serwisu.
             // Jego dokładna dokumentacja powinna znajdować się na stronie serwisu.
-            $response = $this->requester->get('https://example.com/validate_sms', [
-                'account_id' => $this->getData('account_id'),
-                'code' => $returnCode,
-                'number' => $number,
+            $response = $this->requester->get("https://example.com/validate_sms", [
+                "account_id" => $this->getData("account_id"),
+                "code" => $returnCode,
+                "number" => $number,
             ]);
 
             if ($response === false) {
@@ -94,7 +94,7 @@
         //
         public function getSmsCode()
         {
-            return $this->getData('sms_text');
+            return $this->getData("sms_text");
         }
     }
     ```
