@@ -6,6 +6,7 @@
     <?php
     namespace App\Verification;
 
+    use App\Models\SmsNumber;
     use App\Verification\Abstracts\PaymentModule;
     use App\Verification\Abstracts\SupportSms;
     use App\Verification\Exceptions\BadCodeException;
