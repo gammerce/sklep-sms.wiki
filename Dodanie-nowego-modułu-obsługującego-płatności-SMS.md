@@ -37,7 +37,7 @@
         //
         // Metoda zwracająca listę dostępnych numerów SMS
         //
-        public static function getSmsNumbers()
+        public function getSmsNumbers()
         {
             return [
                 new SmsNumber("7136"),
