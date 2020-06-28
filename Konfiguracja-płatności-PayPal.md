@@ -1,0 +1,2 @@
+* Na stronie https://developer.paypal.com/developer/applications/ należy utworzyć nową aplikację w zakładce `Live`.
+* Po utworzeniu aplikacji należy skopiować wartości pól `CLIENT_ID` oraz `SECRET`, które można znaleźć na stronie aplikacji.
