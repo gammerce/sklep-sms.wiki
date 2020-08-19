@@ -5,6 +5,7 @@ Wraz z wersją sklepu [__3.15.0__](https://github.com/gammerce/sklep-sms/release
 2. W pliku `confidential/.env` ustaw odpowiednie wartości poniższym zmiennym:
 ```bash
 MAIL_HOST=
+MAIL_USERNAME=
 MAIL_PASSWORD=
 ```
 
@@ -16,6 +17,7 @@ DB_USERNAME=sklep_sms
 DB_PASSWORD=secret
 
 MAIL_HOST=smtp.gmail.com
+MAIL_USERNAME=example@gmail.com
 MAIL_PASSWORD=secret
 ```
 3. Adres email nadawcy należy podać w ustawieniach sklepu w polu `E-mail dla automatu`
