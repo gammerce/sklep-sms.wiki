@@ -2,7 +2,14 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 
 ## 1. Pobieranie
 
-1. Wchodzimy na stronę [repozytorium częsci webowej](https://github.com/gammerce/sklep-sms/releases) i pobieramy plik <strong>build.zip</strong>
+1. Wchodzimy na stronę [repozytorium częsci webowej](https://github.com/gammerce/sklep-sms/releases) i pobieramy odpowedni plik zgodnie z poniższą tabelką
+
+| Wersja PHP | Nazwa pliku |
+| -- | -- |
+| [![PHP 5.6](https://img.shields.io/badge/PHP-5.6-blue.svg)](https://github.com/gammerce/sklep-sms/releases/latest) | build-5.6.40.zip |
+| [![PHP 7.x](https://img.shields.io/badge/PHP-7.x-blue.svg)](https://github.com/gammerce/sklep-sms/releases/latest) | build-5.6.40.zip |
+| [![PHP 8.0](https://img.shields.io/badge/PHP-8.0-blue.svg)](https://github.com/gammerce/sklep-sms/releases/latest) | build-8.0.0.zip |
+
 2. W zależności od silnika serwera, który konfigurujemy, wchodzimy do repozytorium [AMX Mod X](https://github.com/gammerce/plugin-amxmodx/releases) lub [SOURCEMOD](https://github.com/gammerce/plugin-sourcemod/releases). Pobieramy plik dla odpowiedniej platformy np. **sourcemod-1.9.0.zip**
 
 ## 2. Instalacja / Wgrywanie - Web
