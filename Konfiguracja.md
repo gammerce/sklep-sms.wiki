@@ -7,11 +7,12 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 2. W zależności od silnika serwera, który konfigurujemy, wchodzimy do repozytorium [AMX Mod X](https://github.com/gammerce/plugin-amxmodx/releases) lub [SOURCEMOD](https://github.com/gammerce/plugin-sourcemod/releases). Pobieramy plik dla odpowiedniej platformy np. **sourcemod-1.9.0.zip**
 
 ## 2. Instalacja / Wgrywanie - Web
-1. Wypakowujemy archiwum **build.zip** i wgrywamy wszystkie pliki na FTP naszej strony WWW.
-2. Ustawiamy odpowiednim folderom uprawnienia do zapisu / edycji. *( chmod `777` lub `755` )*.
-3. Odpalamy przeglądarkę i przechodzimy pod adres sklepu.
-4. Naszym oczom ukaże się instalator. Wypełniamy wszystkie pola i klikamy przycisk **Instaluj**.
-5. Przechodzimy na stronę sklepu.
+1. Do prawidłowego działania sklepu potrzebny jest hosting z apache2. W przypadku korzystania z nginx wymagane jest dodanie odpowiedniego pliku konfiguracyjnego ([przykład](https://github.com/gammerce/sklep-sms/blob/master/docker/vhost.conf))
+2. Wypakowujemy archiwum **build.zip** i wgrywamy wszystkie pliki na FTP naszej strony WWW.
+3. Ustawiamy odpowiednim folderom uprawnienia do zapisu/edycji. (chmod `777` lub `755`).
+4. Odpalamy przeglądarkę i przechodzimy pod adres sklepu.
+5. Naszym oczom ukaże się instalator. Wypełniamy wszystkie pola i klikamy przycisk **Instaluj**.
+6. Przechodzimy na stronę sklepu.
 
 ## 3. Instalacja / Wgrywanie - Serwer
 1. Wypakowujemy archiwum **zip** i wgrywamy wszystkie pliki na FTP naszego serwera.
@@ -28,14 +29,14 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 4. W zakładce **Serwery** dodajemy te serwery na których zostanie uruchiomiony sklep. Dla każdego z nich generujemy token, który następnie podajemy w pliku konfiguracyjnym na serwerze.
 5. W zakładce **Cennik** podajemy ceny poszczególnych usług, ich ilość oraz na których serwerach dana cena ma obowiązywać.
 
-## 5. Reszta
+## 5. Pozostałe
 1. Do prawidłowego funkcjonowania sklep wymaga dodania poniższego zadania/polecenia do cronjob'a
     ```bash
     /usr/bin/wget -O /dev/null http://adres_sklepu.pl/api/cron
     ```
     Zadanie najlepiej ustawić na wykonywanie się co **10 minut**.
 
-2. Przed oddaniem sklepu do użytku warto wyedytować zakładkę **Regulamin** oraz **Kontakt**. W tym celu należy na serwerze FTP wejść do folderu `themes/fusion/shop/pages` i znaleźć odpowiednio pliki `regulations.html` oraz `contact.html`.
+2. Przed oddaniem sklepu do użytku warto wyedytować strony **Regulamin** oraz **Kontakt**. W tym celu należy wejść na `PA: Motyw` i wyedytować szablony `shop/pages/contact` oraz `shop/pages/regulations`
 
 ## 6. Konfiguracja platform płatności
 W celu skonfigurowania modułu płatności należy przejść do zakładki **Platformy płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Dodaj**. Instrukcje konfiguracji konkretnych API płatności znajdziesz poniżej.
