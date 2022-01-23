@@ -1,3 +1,8 @@
+Pamiętaj, że możliwe jest skorzystanie z licencji [cloud](https://sklep-sms.pl/#cloud), gdzie cały proces konfiguracji jest robiony za ciebie.
+
+***
+
+
 Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację sklepu.
 
 ## 1. Pobieranie
