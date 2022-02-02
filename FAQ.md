@@ -1,5 +1,5 @@
 ## Gdzie mogę zobaczyć jak wygląda sklep "na żywo"?
-Skrypt internetowy dostępny jest pod adresem: [demo.sklep-sms.pl](https://demo.sklep-sms.pl/). Dane admina - Login: `admin`, Hasło: `abc123`
+Skrypt internetowy dostępny jest pod adresem: [demo.sklep-sms.cloud](https://demo.sklep-sms.cloud/). Dane admina - Login: `admin`, Hasło: `abc123`
 
 ## VIPy wykupione w sklepiku nie działają na serwerze. Co zrobić?
 Prawdopodobnie nie dodano w pliku plugins.ini wpisu shopsms.amxx zaraz po pluginie AMXBansa.
