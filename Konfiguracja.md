@@ -32,11 +32,11 @@ Instrukcja pokazuje krok po kroku jak prawidłowo przeprowadzić instalację skl
 
 ## 4. Pozostałe
 1. Przed oddaniem sklepu do użytku warto wyedytować strony **Regulamin** oraz **Kontakt**. W tym celu należy wejść na `PA: Motyw` i wyedytować szablony `shop/pages/contact` oraz `shop/pages/regulations`
-1. **(Jeżeli korzystasz z rozwiązania w chmurze, pomiń ten krok)** Do prawidłowego funkcjonowania sklep wymaga dodania poniższego zadania/polecenia do cronjob'a
+1. **(Jeżeli korzystasz z rozwiązania w chmurze, pomiń ten krok)**.   
+    Do prawidłowego funkcjonowania sklep wymaga dodania poniższego zadania/polecenia do cronjob'a. Zadanie najlepiej ustawić na wykonywanie się co **10 minut**.
     ```bash
     /usr/bin/wget -O /dev/null http://adres_sklepu.pl/api/cron
     ```
-    Zadanie najlepiej ustawić na wykonywanie się co **10 minut**.
 
 ## 5. Konfiguracja platform płatności
 W celu skonfigurowania modułu płatności należy przejść do zakładki **Platformy płatności** w PA sklepu SMS, a następnie nacisnąć przycisk **Dodaj**. Instrukcje konfiguracji konkretnych API płatności znajdziesz poniżej.
