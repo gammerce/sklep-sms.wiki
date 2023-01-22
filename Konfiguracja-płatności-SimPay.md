@@ -4,7 +4,6 @@
 * `KEY` - wartość pola `Klucz API` w zakładce `API` w [panelu SimPay](https://simpay.pl/panel/Client/API)
 * `SECRET` - wartość pola `Hasło API` w zakładce `API` w [panelu SimPay](https://simpay.pl/panel/Client/API)
 * `SMS SERVICE ID` - identyfikator usługi SMS Premium w [panelu SimPay](https://simpay.pl/panel/Services/list_all)
-* `KOD SMS` - kod sms, który ustaliliśmy tworząc usługę `SMS Premium`
 
 **Direct Billing**
 * `DIRECT BILLING SERVICE ID` - identyfikator usługi Direct Billing w [panelu SimPay](https://simpay.pl/panel/Services_db/list) 
